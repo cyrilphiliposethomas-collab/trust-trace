@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center py-4 mb-4">
+    <div class="col-lg-7">
+        <span class="badge bg-info bg-opacity-10 text-info border border-info mb-2 px-3 py-2">
+            AI-POWERED CYBER INTELLIGENCE FOR INDIA
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Don't Just Detect Scams. <span class="text-info">Trace Them.</span></h1>
+        <p class="lead text-secondary mb-4">
+            Investigate suspicious URLs, fraudulent KYC/UPI SMS alerts, and phishing emails with Random Forest ML scoring and transparent threat indicators.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{{ url_for('scanner.url_scanner') }}" class="btn btn-cyber">
+                <i class="bi bi-globe2 me-2"></i>Investigate a URL
+            </a>
+            <a href="{{ url_for('scanner.message_scanner') }}" class="btn btn-outline-info px-4 py-2">
+                <i class="bi bi-chat-square-text me-2"></i>Analyze SMS / Email
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="cyber-card p-4">
+            <h5 class="fw-bold text-info mb-3"><i class="bi bi-lightning-charge me-2"></i>Quick URL Check</h5>
+            <form action="{{ url_for('scanner.url_scanner') }}" method="POST" class="scan-form">
+                <div class="mb-3">
+                    <input type="text" name="url_input" class="form-control cyber-input" placeholder="e.g., http://sbi-kyc-update-india.xyz" required>
+                </div>
+                <button type="submit" class="btn btn-cyber w-100">Run Investigation</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <i class="bi bi-cpu text-info fs-2 mb-3 d-block"></i>
+            <h5 class="fw-bold">Hybrid ML + Rule Engine</h5>
+            <p class="text-secondary small mb-0">Combines deterministic URL structure checks with a trained Random Forest classifier for explainable 0–100 risk scoring.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <i class="bi bi-shield-exclamation text-warning fs-2 mb-3 d-block"></i>
+            <h5 class="fw-bold">India Scam Pattern Focus</h5>
+            <p class="text-secondary small mb-0">Tailored detection for fake bank KYC alerts, UPI collect scams, India Post courier lures, and Telegram part-time job traps.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="cyber-card p-4 h-100">
+            <i class="bi bi-database-check fs-2 mb-3 d-block" style="color:#a78bfa;"></i>
+            <h5 class="fw-bold">Persistent Audit Trail</h5>
+            <p class="text-secondary small mb-0">All investigations are logged automatically with timestamps, risk classifications, and actionable safety guidance.</p>
+        </div>
+    </div>
+</div>
+
+{% if recent_scans %}
+<div class="cyber-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-info me-2"></i>Recent Investigations</h5>
+        <a href="{{ url_for('scanner.scan_history') }}" class="btn btn-sm btn-outline-secondary">View All</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+            <thead>
+                <tr class="text-secondary small">
+                    <th>Type</th>
+                    <th>Target / Snippet</th>
+                    <th>Category</th>
+                    <th>Risk Score</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in recent_scans %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ scan.scan_type }}</span></td>
+                    <td class="text-truncate" style="max-width: 280px;">{{ scan.input_content }}</td>
+                    <td>{{ scan.scam_category }}</td>
+                    <td>
+                        {% if scan.risk_level == 'High Risk' %}
+                            <span class="badge badge-high">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% elif scan.risk_level == 'Medium Risk' %}
+                            <span class="badge badge-medium">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% else %}
+                            <span class="badge badge-low">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% endif %}
+                    </td>
+                    <td><a href="{{ url_for('scanner.scan_result', scan_id=scan.id) }}" class="btn btn-sm btn-outline-info">Inspect</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

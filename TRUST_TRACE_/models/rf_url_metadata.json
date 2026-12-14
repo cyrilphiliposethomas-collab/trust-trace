@@ -1,0 +1,66 @@
+{
+  "features": [
+    "has_ip",
+    "is_https",
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "at_count",
+    "question_count",
+    "equal_count",
+    "slash_count",
+    "digit_count",
+    "subdomain_count",
+    "suspicious_tld",
+    "is_shortener",
+    "keyword_hits",
+    "url_entropy",
+    "host_entropy",
+    "is_lookalike_brand"
+  ],
+  "metrics": {
+    "dataset_source": "sample_urls.csv",
+    "samples_used": 20,
+    "train_rows": 16,
+    "test_rows": 4,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "top_feature_importances": {
+    "slash_count": 0.19121,
+    "url_entropy": 0.16468,
+    "is_https": 0.14913,
+    "path_length": 0.13259,
+    "url_length": 0.08925,
+    "host_entropy": 0.05293,
+    "hyphen_count": 0.05165,
+    "keyword_hits": 0.04437,
+    "subdomain_count": 0.04193,
+    "dot_count": 0.0375,
+    "host_length": 0.03006,
+    "suspicious_tld": 0.00777,
+    "digit_count": 0.00349,
+    "has_ip": 0.00225,
+    "is_lookalike_brand": 0.00118,
+    "query_length": 0.0,
+    "at_count": 0.0,
+    "question_count": 0.0,
+    "equal_count": 0.0,
+    "is_shortener": 0.0
+  }
+}

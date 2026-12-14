@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}SMS & Email Scanner | TRUST TRACE{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="cyber-card p-4 p-md-5">
+            <h3 class="fw-bold mb-2"><i class="bi bi-envelope-exclamation text-info me-2"></i>SMS & Email Scam Analyzer</h3>
+            <p class="text-secondary mb-4">
+                Paste suspicious text messages, WhatsApp forwards, or email bodies to detect social engineering triggers, Indian scam patterns, and hidden phishing links.
+            </p>
+            <form method="POST" class="scan-form">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Message Channel</label>
+                    <select name="message_type" class="form-select cyber-input">
+                        <option value="SMS">SMS / WhatsApp Message</option>
+                        <option value="Email">Email Content</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="message_input" class="form-label fw-semibold">Message Content</label>
+                    <textarea id="message_input" name="message_input" rows="6" class="form-control cyber-input"
+                              placeholder="Dear Customer, your SBI YONO account will be blocked today. Update PAN KYC immediately at http://sbi-kyc-help.xyz" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-cyber btn-lg w-100">
+                    <i class="bi bi-shield-check me-2"></i>Scan Message Content
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

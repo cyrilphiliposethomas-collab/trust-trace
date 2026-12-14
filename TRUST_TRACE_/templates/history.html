@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Scan History | TRUST TRACE{% endblock %}
+{% block content %}
+<div class="cyber-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1"><i class="bi bi-clock-history text-info me-2"></i>Investigation History</h3>
+            <p class="text-secondary small mb-0">Complete log of URL, SMS, and Email investigations stored in the SQLite database.</p>
+        </div>
+        <a href="{{ url_for('scanner.index') }}" class="btn btn-cyber btn-sm">+ New Scan</a>
+    </div>
+
+    {% if scans %}
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr class="text-secondary small">
+                    <th>ID</th>
+                    <th>Date & Time</th>
+                    <th>Scan Type</th>
+                    <th>Input Content</th>
+                    <th>Classification</th>
+                    <th>Risk Score</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td>#{{ scan.id }}</td>
+                    <td class="small text-secondary">{{ scan.created_at }}</td>
+                    <td><span class="badge bg-secondary">{{ scan.scan_type }}</span></td>
+                    <td class="text-truncate" style="max-width: 260px;">{{ scan.input_content }}</td>
+                    <td>{{ scan.scam_category }}</td>
+                    <td>
+                        {% if scan.risk_level == 'High Risk' %}
+                            <span class="badge badge-high">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% elif scan.risk_level == 'Medium Risk' %}
+                            <span class="badge badge-medium">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% else %}
+                            <span class="badge badge-low">{{ scan.risk_score }}/100 ({{ scan.risk_level }})</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('scanner.scan_result', scan_id=scan.id) }}" class="btn btn-sm btn-outline-info">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-secondary">
+        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+        No investigations recorded yet. Start by scanning a URL or message.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

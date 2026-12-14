@@ -1,0 +1,135 @@
+ :root {
+    --bg-primary: #060b19;
+    --bg-secondary: #0d152a;
+    --bg-card: #111c38;
+    --border-glow: rgba(0, 229, 255, 0.22);
+    --accent-cyan: #00e5ff;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --risk-low: #10b981;
+    --risk-medium: #f59e0b;
+    --risk-high: #ef4444;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: 
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08), transparent 35%);
+}
+
+.navbar-cyber {
+    background-color: rgba(13, 21, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-glow);
+}
+
+.brand-logo {
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-cyan) !important;
+}
+
+.cyber-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cyber-card:hover {
+    border-color: rgba(0, 229, 255, 0.45);
+}
+
+.cyber-input {
+    background-color: #080f23 !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+}
+
+.cyber-input:focus {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 229, 255, 0.18) !important;
+}
+
+.cyber-input::placeholder {
+    color: #64748b;
+}
+
+.btn-cyber {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-cyber:hover {
+    opacity: 0.92;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.badge-high {
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid var(--risk-high);
+}
+
+.badge-medium {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border: 1px solid var(--risk-medium);
+}
+
+.badge-low {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid var(--risk-low);
+}
+
+.score-ring {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 6px solid var(--accent-cyan);
+    background: #080f23;
+}
+
+.score-ring.high { border-color: var(--risk-high); color: var(--risk-high); }
+.score-ring.medium { border-color: var(--risk-medium); color: var(--risk-medium); }
+.score-ring.low { border-color: var(--risk-low); color: var(--risk-low); }
+
+footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--bg-secondary);
+}
